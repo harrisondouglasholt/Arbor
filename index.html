@@ -5,698 +5,291 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Welcome to Arbor</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, Helvetica, sans-serif; background: #fbfaf8; color: #333333; }
 
-    html, body {
-      width: 100%;
+    #login-screen {
       min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: #fbfaf8;
-      color: #333333;
-    }
-
-    /* ================= LOGIN SCREEN ================= */
-    #login-view {
       display: flex;
-      justify-content: center;
       align-items: center;
-      min-height: 100vh;
+      justify-content: center;
       padding: 20px;
-      background-color: #fbfaf8;
     }
 
-    .login-card {
-      background: #ffffff;
+    .login-box {
       width: 100%;
-      max-width: 440px;
-      padding: 40px 44px 36px;
+      max-width: 420px;
+      background: #ffffff;
+      padding: 36px;
       border-radius: 6px;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
       text-align: center;
     }
 
-    .school-logo-box {
-      width: 84px;
-      height: 84px;
+    .login-ths {
+      width: 80px;
+      height: 80px;
       margin: 0 auto 8px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #ffffff;
     }
 
-    .school-logo-box img {
+    .login-ths img {
       max-width: 100%;
       max-height: 100%;
       width: auto;
       height: auto;
       object-fit: contain;
-      display: block;
     }
 
-    .school-label {
-      font-size: 13px;
-      font-weight: 500;
-      color: #333333;
-      margin-bottom: 18px;
-    }
+    .ths-code { font-size: 13px; margin-bottom: 16px; color: #333333; }
+    h1 { font-family: Georgia, serif; font-size: 32px; font-weight: 500; color: #3c3c3c; margin-bottom: 24px; }
 
-    .login-title {
-      font-family: Georgia, "Times New Roman", Times, serif;
-      font-size: 34px;
-      font-weight: 500;
-      color: #3c3c3c;
-      margin-bottom: 30px;
-      letter-spacing: -0.3px;
-    }
-
-    .ms-button {
+    .ms-btn {
       width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
+      padding: 10px;
       background: #ffffff;
       border: 1.5px solid #68b118;
       color: #559c0b;
       font-size: 14px;
       font-weight: 600;
-      padding: 10px 16px;
       border-radius: 3px;
       cursor: pointer;
+      margin-bottom: 18px;
     }
 
-    .ms-button:hover {
-      background-color: #f4faec;
-    }
+    .or-sep { font-size: 12px; color: #555555; margin-bottom: 14px; }
 
-    .or-label {
-      font-size: 12.5px;
-      color: #555555;
-      margin: 22px 0 18px;
-    }
-
-    .field-wrap {
-      margin-bottom: 14px;
-      text-align: left;
-    }
-
-    .field-input {
+    .inp {
       width: 100%;
-      padding: 11px 12px;
-      border: 1px solid #d1d5db;
+      padding: 10px 12px;
+      border: 1px solid #cccccc;
       border-radius: 3px;
-      font-size: 13.5px;
-      color: #333333;
-      background: #ffffff;
-      outline: none;
+      font-size: 14px;
+      margin-bottom: 12px;
     }
 
-    .field-input:focus {
-      border-color: #68b118;
-    }
-
-    .helper-links {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: -6px;
-      margin-bottom: 20px;
-      font-size: 11.5px;
-    }
-
-    .helper-links a {
-      color: #169bd5;
-      text-decoration: underline;
-    }
-
-    .login-submit {
+    .sub-btn {
       width: 100%;
-      background-color: #6ab219;
+      padding: 11px;
+      background: #6ab219;
       color: #ffffff;
       border: none;
-      padding: 11px;
+      border-radius: 3px;
       font-size: 14px;
       font-weight: 600;
-      border-radius: 3px;
       cursor: pointer;
     }
 
-    .login-submit:hover {
-      background-color: #5c9c15;
-    }
-
-    .error-banner {
-      margin-top: 12px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #d93025;
+    .err-txt {
       display: none;
+      margin-top: 12px;
+      color: #d93025;
+      font-size: 13px;
+      font-weight: 600;
     }
 
-    .trouble-note {
-      font-size: 12.5px;
-      color: #4a4a4a;
-      margin-top: 22px;
-      margin-bottom: 34px;
-    }
-
-    .trouble-note a {
-      color: #169bd5;
-      text-decoration: underline;
-    }
-
-    .login-footer {
+    .powered-by {
+      margin-top: 24px;
+      font-size: 12px;
+      color: #555555;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      font-size: 12px;
-      color: #4a4a4a;
     }
 
-    .login-footer img {
-      height: 28px;
-      width: auto;
-      object-fit: contain;
-    }
+    .powered-by img { height: 26px; width: auto; object-fit: contain; }
 
-    /* ================= STAFF DASHBOARD ================= */
-    #dashboard-view {
-      display: none;
-      width: 100%;
-      min-height: 100vh;
-      background-color: #f4f4f4;
-      color: #333333;
-      font-size: 13px;
-    }
+    #dashboard-screen { display: none; min-height: 100vh; background: #f4f4f4; }
 
-    .topbar {
-      background-color: #363636;
+    .top-bar {
+      background: #363636;
+      color: #ffffff;
       height: 48px;
+      padding: 0 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 16px 0 12px;
-      color: #ffffff;
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
     }
 
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      height: 100%;
-    }
+    .top-left, .top-right { display: flex; align-items: center; gap: 14px; }
 
-    .topbar-ths-box {
+    .logo-chip {
       background: #ffffff;
-      height: 40px;
-      min-width: 44px;
-      padding: 4px 8px;
+      height: 34px;
+      padding: 3px 8px;
       border-radius: 3px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .topbar-ths-box img {
-      max-height: 32px;
-      max-width: 90px;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      display: block;
-    }
+    .logo-chip img { max-height: 28px; max-width: 90px; width: auto; height: auto; object-fit: contain; }
 
-    .topbar-link {
-      font-size: 13px;
-      color: #e5e5e5;
-      cursor: pointer;
-      user-select: none;
-    }
+    .top-nav { font-size: 13px; color: #eeeeee; }
+    .search-inp { padding: 5px 12px; border-radius: 14px; border: none; width: 220px; font-size: 12px; }
+    .out-btn { background: #555555; color: #ffffff; border: none; padding: 6px 10px; border-radius: 3px; font-size: 12px; cursor: pointer; }
 
-    .topbar-link:hover {
-      color: #ffffff;
-    }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .search-pill {
-      background: #ffffff;
-      border-radius: 16px;
-      padding: 5px 12px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      width: 260px;
-    }
-
-    .search-pill input {
-      border: none;
-      outline: none;
-      width: 100%;
-      font-size: 12.5px;
-      color: #333333;
-      background: transparent;
-    }
-
-    .topbar-arbor-box {
-      background: #ffffff;
-      height: 32px;
-      padding: 4px 8px;
-      border-radius: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .topbar-arbor-box img {
-      max-height: 24px;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      display: block;
-    }
-
-    .sidebar {
-      position: fixed;
-      top: 48px;
-      left: 0;
-      bottom: 0;
-      width: 54px;
-      background: #ffffff;
-      border-right: 1px solid #e0e0e0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding-top: 8px;
-      z-index: 90;
-    }
-
-    .sidebar-btn {
-      width: 100%;
-      padding: 10px 4px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      color: #555555;
-      font-size: 9.5px;
-      text-align: center;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .sidebar-btn:hover {
-      background-color: #f5f5f5;
-      color: #222222;
-    }
-
-    .sidebar-btn svg {
-      width: 18px;
-      height: 18px;
-      stroke: #555555;
-      fill: none;
-      stroke-width: 1.8;
-    }
-
-    .sidebar-btn.alert-btn svg {
-      stroke: #e67e22;
-      fill: #f39c12;
-    }
-
-    .sidebar-btn.logout-btn {
-      margin-top: auto;
-      margin-bottom: 12px;
-    }
-
-    .dashboard-body {
-      margin-left: 54px;
-      padding: 62px 16px 32px;
+    .dash-grid {
       display: grid;
-      grid-template-columns: 270px 1fr;
+      grid-template-columns: 260px 1fr;
       gap: 14px;
+      padding: 14px;
     }
 
-    .card-box {
-      background: #ffffff;
-      border: 1px solid #dcdcdc;
-      border-radius: 3px;
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
+    .card { background: #ffffff; border: 1px solid #dcdcdc; border-radius: 3px; margin-bottom: 14px; overflow: hidden; }
+    .card-head { background: #efefef; border-bottom: 1px solid #dcdcdc; padding: 8px 12px; font-size: 13px; font-weight: 600; color: #444444; }
+    .list-row { padding: 8px 12px; border-bottom: 1px solid #eeeeee; font-size: 12.5px; }
+    .list-row:last-child { border-bottom: none; }
+    .empty-msg { padding: 20px; text-align: center; font-size: 12px; color: #555555; }
 
-    .card-header {
-      background: #efefef;
-      border-bottom: 1px solid #dcdcdc;
-      padding: 8px 12px;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #444444;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 14px; }
+    .stat-box { padding: 14px; border-bottom: 1px solid #eeeeee; }
+    .stat-box:last-child { border-bottom: none; }
+    .stat-lbl { font-size: 12px; font-weight: 600; margin-bottom: 6px; }
+    .stat-val { font-size: 28px; font-weight: 600; color: #666666; }
+    .stat-note { font-size: 11px; color: #0b7bb5; margin-top: 4px; }
 
-    .card-header .count-muted {
-      font-weight: 400;
-      color: #666666;
-    }
-
-    .fav-menu {
-      list-style: none;
-    }
-
-    .fav-menu li {
-      padding: 8px 12px;
-      border-bottom: 1px solid #ebebeb;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: #444444;
-      font-size: 12.5px;
-    }
-
-    .fav-menu li:last-child {
-      border-bottom: none;
-    }
-
-    .star-icon {
-      color: #bdbdbd;
-      font-size: 14px;
-    }
-
-    .calendar-placeholder {
-      padding: 18px 12px;
-      text-align: center;
-      color: #777777;
-      font-size: 12.5px;
-    }
-
-    .widgets-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    .widget-empty {
-      padding: 24px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      min-height: 115px;
-    }
-
-    .widget-empty h4 {
-      font-size: 13px;
-      font-weight: 700;
-      color: #333333;
-      margin-bottom: 4px;
-    }
-
-    .widget-empty p {
-      font-size: 12px;
-      color: #555555;
-      line-height: 1.4;
-    }
-
-    .widget-empty a {
-      color: #0b7bb5;
-      text-decoration: underline;
-    }
-
-    .students-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin: 4px 0 12px;
-      font-size: 12.5px;
-      color: #555555;
-    }
-
-    .students-select {
-      background: #ffffff;
-      border: 1px solid #cfcfcf;
-      border-radius: 3px;
-      padding: 5px 10px;
-      font-size: 12px;
-      color: #444444;
-    }
-
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      align-items: start;
-    }
-
-    .metrics-grid .card-header {
-      justify-content: center;
-      font-size: 13px;
-      color: #555555;
-    }
-
-    .metric-item {
-      padding: 14px 16px;
-      border-bottom: 1px solid #ebebeb;
-    }
-
-    .metric-item:last-child {
-      border-bottom: none;
-    }
-
-    .metric-label {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #333333;
-      margin-bottom: 8px;
-    }
-
-    .metric-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .metric-zero {
-      font-size: 32px;
-      font-weight: 600;
-      color: #777777;
-      line-height: 1;
-    }
-
-    .metric-zero.green-num {
-      color: #7cb342;
-    }
-
-    .metric-zero.amber-num {
-      color: #d4a017;
-    }
-
-    .metric-details {
-      font-size: 10.5px;
-      color: #666666;
-      line-height: 1.6;
-      text-align: left;
-      flex: 1;
-      max-width: 150px;
-    }
-
-    .bar-track {
-      height: 11px;
-      background: #f0f0f0;
-      width: 100%;
-      margin-bottom: 4px;
-      border-radius: 2px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      background: #5bc0de;
-      width: 0%;
-    }
-
-    .detail-blue {
-      color: #0b7bb5;
-      font-size: 10.5px;
-    }
-
-    @media (max-width: 1050px) {
-      .dashboard-body {
-        grid-template-columns: 1fr;
-      }
-      .widgets-row, .metrics-grid {
-        grid-template-columns: 1fr;
-      }
-      .search-pill {
-        width: 160px;
-      }
+    @media (max-width: 900px) {
+      .dash-grid, .row-3 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <div id="login-view">
-    <div class="login-card">
-      <div class="school-logo-box">
-        <img src="ths-logo.png" alt="THS Logo">
-      </div>
-      <div class="school-label">THS</div>
+  <div id="login-screen">
+    <div class="login-box">
+      <div class="login-ths"><img src="ths-logo.png" alt="THS Logo"></div>
+      <div class="ths-code">THS</div>
+      <h1>Welcome to Arbor</h1>
 
-      <h1 class="login-title">Welcome to Arbor</h1>
+      <button type="button" class="ms-btn" onclick="showLoginError()">Log in with Microsoft</button>
+      <div class="or-sep">or log in with your email</div>
 
-      <button type="button" class="ms-button" id="msSignInBtn">
-        <svg width="16" height="16" viewBox="0 0 21 21" xmlns="http://www.w3.org/2000/svg">
-          <rect x="1" y="1" width="9" height="9" fill="#f25022"/>
-          <rect x="11" y="1" width="9" height="9" fill="#7fba00"/>
-          <rect x="1" y="11" width="9" height="9" fill="#00a4ef"/>
-          <rect x="11" y="11" width="9" height="9" fill="#ffb900"/>
-        </svg>
-        Log in with Microsoft
-      </button>
+      <input type="text" id="userInput" class="inp" placeholder="Email address" autocomplete="off">
+      <input type="password" id="passInput" class="inp" placeholder="Password" autocomplete="off">
+      <button type="button" class="sub-btn" onclick="runLogin()">Log in</button>
 
-      <div class="or-label">or log in with your email</div>
+      <div id="errDisplay" class="err-txt">Incorrect Username or Password</div>
 
-      <div class="field-wrap">
-        <input type="text" id="loginEmail" class="field-input" placeholder="Email address" autocomplete="off">
-      </div>
-      <div class="field-wrap">
-        <input type="password" id="loginPassword" class="field-input" placeholder="Password" autocomplete="off">
-      </div>
-
-      <div class="helper-links">
-        <a href="#first-time" onclick="return false;">First time logging in?</a>
-        <a href="#forgot" onclick="return false;">Forgot your password?</a>
-      </div>
-
-      <button type="button" class="login-submit" id="loginSubmitBtn">Log in</button>
-
-      <div class="error-banner" id="loginError">Incorrect Username or Password</div>
-
-      <div class="trouble-note">
-        Trouble logging in? Click <a href="#help" onclick="return false;">here</a> for help
-      </div>
-
-      <div class="login-footer">
+      <div class="powered-by">
         <span>Powered by</span>
         <img src="arbor-logo.png" alt="Arbor">
       </div>
     </div>
   </div>
 
-  <div id="dashboard-view">
-    <header class="topbar">
-      <div class="topbar-left">
-        <div class="topbar-ths-box">
-          <img src="ths-logo.png" alt="Tottington High School">
-        </div>
-        <div class="topbar-link">My Items &#9662;</div>
-        <div class="topbar-link">Students &#9662;</div>
-        <div class="topbar-link">School &#9662;</div>
+  <div id="dashboard-screen">
+    <div class="top-bar">
+      <div class="top-left">
+        <div class="logo-chip"><img src="ths-logo.png" alt="THS"></div>
+        <span class="top-nav">My Items &#9662;</span>
+        <span class="top-nav">Students &#9662;</span>
+        <span class="top-nav">School &#9662;</span>
       </div>
+      <div class="top-right">
+        <input type="text" class="search-inp" placeholder="Search or ask...">
+        <div class="logo-chip"><img src="arbor-logo.png" alt="Arbor"></div>
+        <button type="button" class="out-btn" onclick="runLogout()">Sign Out</button>
+      </div>
+    </div>
 
-      <div class="topbar-right">
-        <div class="search-pill">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#888888" stroke-width="2">
-            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-          </svg>
-          <input type="text" placeholder="Search or ask...">
-        </div>
-        <div class="topbar-arbor-box">
-          <img src="arbor-logo.png" alt="Arbor">
-        </div>
-      </div>
-    </header>
-
-    <aside class="sidebar">
-      <div class="sidebar-btn" onclick="return false;">
-        <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
-        <span>Home</span>
-      </div>
-      <div class="sidebar-btn" onclick="return false;">
-        <svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9 9 9 12 2"/></svg>
-        <span>Favourites</span>
-      </div>
-      <div class="sidebar-btn" onclick="return false;">
-        <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-        <span>Notifications</span>
-      </div>
-      <div class="sidebar-btn" onclick="return false;">
-        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        <span>My Calendar</span>
-      </div>
-      <div class="sidebar-btn alert-btn" onclick="return false;">
-        <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13" stroke="#ffffff"/><circle cx="12" cy="17" r="0.8" fill="#ffffff"/></svg>
-        <span>Emergency Alert</span>
-      </div>
-      <div class="sidebar-btn" onclick="return false;">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 1 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        <span>Help &amp; Learn with Arbor</span>
-      </div>
-      <div class="sidebar-btn logout-btn" id="signOutBtn">
-        <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-        <span>Sign Out</span>
-      </div>
-    </aside>
-
-    <main class="dashboard-body">
+    <div class="dash-grid">
       <div>
-        <div class="card-box">
-          <div class="card-header">Favourites</div>
-          <ul class="fav-menu">
-            <li>Attendance <span class="star-icon">&#9733;</span></li>
-            <li>Behavioural Incidents Reporting <span class="star-icon">&#9733;</span></li>
-            <li>Browse Staff <span class="star-icon">&#9733;</span></li>
-            <li>Browse Students <span class="star-icon">&#9733;</span></li>
-            <li>Create ad hoc intervention <span class="star-icon">&#9733;</span></li>
-            <li>Create assignment <span class="star-icon">&#9733;</span></li>
-            <li>Create event <span class="star-icon">&#9733;</span></li>
-            <li>Create intervention <span class="star-icon">&#9733;</span></li>
-            <li>Issue detention <span class="star-icon">&#9733;</span></li>
-            <li>Log behaviour incident <span class="star-icon">&#9733;</span></li>
-            <li>My account <span class="star-icon">&#9733;</span></li>
-          </ul>
+        <div class="card">
+          <div class="card-head">Favourites</div>
+          <div class="list-row">Attendance</div>
+          <div class="list-row">Behavioural Incidents Reporting</div>
+          <div class="list-row">Browse Staff</div>
+          <div class="list-row">Browse Students</div>
+          <div class="list-row">Create ad hoc intervention</div>
+          <div class="list-row">Create assignment</div>
+          <div class="list-row">Create event</div>
+          <div class="list-row">Create intervention</div>
+          <div class="list-row">Issue detention</div>
+          <div class="list-row">Log behaviour incident</div>
+          <div class="list-row">My account</div>
         </div>
-
-        <div class="card-box">
-          <div class="card-header">My Calendar</div>
-          <div class="calendar-placeholder">No calendar events scheduled yet.</div>
+        <div class="card">
+          <div class="card-head">My Calendar</div>
+          <div class="empty-msg">No calendar events scheduled yet.</div>
         </div>
       </div>
 
       <div>
-        <div class="widgets-row">
-          <div class="card-box">
-            <div class="card-header">To Do <span class="count-muted">(0)</span></div>
-            <div class="widget-empty">
-              <div>
-                <h4>All caught up!</h4>
-                <p>There are no tasks assigned to you right now.</p>
-              </div>
-            </div>
+        <div class="row-3">
+          <div class="card">
+            <div class="card-head">To Do (0)</div>
+            <div class="empty-msg"><strong>All caught up!</strong><br>There are no tasks assigned to you right now.</div>
+          </div>
+          <div class="card">
+            <div class="card-head">Alerts (0)</div>
+            <div class="empty-msg"><strong>All clear!</strong><br>There are no alerts for you right now.</div>
+          </div>
+          <div class="card">
+            <div class="card-head">School Notices (0)</div>
+            <div class="empty-msg"><strong>All quiet!</strong><br>There are no school notices today.</div>
+          </div>
+        </div>
+
+        <div class="row-3">
+          <div class="card">
+            <div class="card-head">Attendance</div>
+            <div class="stat-box"><div class="stat-lbl">Current Enrolment</div><div class="stat-val">0</div></div>
+            <div class="stat-box"><div class="stat-lbl">Whole School Attendance</div><div class="stat-val">0%</div><div class="stat-note">0% Today &middot; 0% This year</div></div>
+            <div class="stat-box"><div class="stat-lbl">Statutory Attendance</div><div class="stat-val">0%</div><div class="stat-note">0% Today &middot; 0% This year</div></div>
           </div>
 
-          <div class="card-box">
-            <div class="card-header">Alerts <span class="count-muted">(0)</span></div>
-            <div class="widget-empty">
-              <svg width="46" height="46" viewBox="0 0 64 64" fill="none" stroke="#333333" stroke-width="2">
-                <path d="M16 24h26v20a10 10 0 0 1-10 10h-6a10 10 0 0 1-10-10V24z" fill="#ffffff"/>
-                <path d="M42 28h6a5 5 0 0 1 0 10h-6"/>
-                <line x1="20" y1="30" x2="38" y2="30" stroke="#6ab219" stroke-width="3"/>
-                <line x1="20" y1="37
+          <div class="card">
+            <div class="card-head">Behaviour</div>
+            <div class="stat-box"><div class="stat-lbl">Level 5 Negative Incidents Per Week</div><div class="stat-val">0.0</div><div class="stat-note">Last 7d: 0 &middot; This year: 0</div></div>
+            <div class="stat-box"><div class="stat-lbl">Level 4 Negative Incidents Per Week</div><div class="stat-val">0.00</div><div class="stat-note">Last 7d: 0 &middot; This year: 0</div></div>
+            <div class="stat-box"><div class="stat-lbl">Level 3 Negative Incidents Per Week</div><div class="stat-val">0</div><div class="stat-note">Last 7d: 0 &middot; This year: 0</div></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">Attainment</div>
+            <div class="stat-box"><div class="stat-lbl">Above Target</div><div class="stat-val">0%</div></div>
+            <div class="stat-box"><div class="stat-lbl">At Target</div><div class="stat-val">0%</div></div>
+            <div class="stat-box"><div class="stat-lbl">Below Target</div><div class="stat-val">0%</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showLoginError() {
+      document.getElementById("errDisplay").style.display = "block";
+    }
+
+    function runLogin() {
+      var u = document.getElementById("userInput").value.trim().toLowerCase();
+      var p = document.getElementById("passInput").value;
+      if (u === "thssupply01@ths.set.org" && p === "THSSupply01-2027") {
+        document.getElementById("errDisplay").style.display = "none";
+        document.getElementById("login-screen").style.display = "none";
+        document.getElementById("dashboard-screen").style.display = "block";
+      } else {
+        showLoginError();
+      }
+    }
+
+    function runLogout() {
+      document.getElementById("dashboard-screen").style.display = "none";
+      document.getElementById("login-screen").style.display = "flex";
+      document.getElementById("userInput").value = "";
+      document.getElementById("passInput").value = "";
+      document.getElementById("errDisplay").style.display = "none";
+    }
+
+    document.getElementById("passInput").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        runLogin();
+      }
+    });
+  </script>
+</body>
+</html>
