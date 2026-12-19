@@ -39,22 +39,23 @@
       text-align: center;
     }
 
-    .school-logo-circle {
-      width: 72px;
-      height: 72px;
+    .school-logo-box {
+      width: 84px;
+      height: 84px;
       margin: 0 auto 8px;
-      border-radius: 50%;
-      overflow: hidden;
-      background: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
+      background: #ffffff;
     }
 
-    .school-logo-circle img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .school-logo-box img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
     }
 
     .school-label {
@@ -181,6 +182,7 @@
     .login-footer img {
       height: 28px;
       width: auto;
+      object-fit: contain;
     }
 
     /* ================= STAFF DASHBOARD ================= */
@@ -217,17 +219,22 @@
 
     .topbar-ths-box {
       background: #ffffff;
-      height: 100%;
-      padding: 4px 10px;
+      height: 40px;
+      min-width: 44px;
+      padding: 4px 8px;
+      border-radius: 3px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .topbar-ths-box img {
-      height: 36px;
+      max-height: 32px;
+      max-width: 90px;
       width: auto;
+      height: auto;
       object-fit: contain;
+      display: block;
     }
 
     .topbar-link {
@@ -268,15 +275,20 @@
 
     .topbar-arbor-box {
       background: #ffffff;
-      padding: 3px 8px;
+      height: 32px;
+      padding: 4px 8px;
       border-radius: 4px;
       display: flex;
       align-items: center;
+      justify-content: center;
     }
 
     .topbar-arbor-box img {
-      height: 22px;
+      max-height: 24px;
       width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
     }
 
     .sidebar {
@@ -442,4 +454,249 @@
       border-radius: 3px;
       padding: 5px 10px;
       font-size: 12px;
-      color: #
+      color: #444444;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .metrics-grid .card-header {
+      justify-content: center;
+      font-size: 13px;
+      color: #555555;
+    }
+
+    .metric-item {
+      padding: 14px 16px;
+      border-bottom: 1px solid #ebebeb;
+    }
+
+    .metric-item:last-child {
+      border-bottom: none;
+    }
+
+    .metric-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #333333;
+      margin-bottom: 8px;
+    }
+
+    .metric-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .metric-zero {
+      font-size: 32px;
+      font-weight: 600;
+      color: #777777;
+      line-height: 1;
+    }
+
+    .metric-zero.green-num {
+      color: #7cb342;
+    }
+
+    .metric-zero.amber-num {
+      color: #d4a017;
+    }
+
+    .metric-details {
+      font-size: 10.5px;
+      color: #666666;
+      line-height: 1.6;
+      text-align: left;
+      flex: 1;
+      max-width: 150px;
+    }
+
+    .bar-track {
+      height: 11px;
+      background: #f0f0f0;
+      width: 100%;
+      margin-bottom: 4px;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: #5bc0de;
+      width: 0%;
+    }
+
+    .detail-blue {
+      color: #0b7bb5;
+      font-size: 10.5px;
+    }
+
+    @media (max-width: 1050px) {
+      .dashboard-body {
+        grid-template-columns: 1fr;
+      }
+      .widgets-row, .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+      .search-pill {
+        width: 160px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="login-view">
+    <div class="login-card">
+      <div class="school-logo-box">
+        <img src="ths-logo.png" alt="THS Logo">
+      </div>
+      <div class="school-label">THS</div>
+
+      <h1 class="login-title">Welcome to Arbor</h1>
+
+      <button type="button" class="ms-button" id="msSignInBtn">
+        <svg width="16" height="16" viewBox="0 0 21 21" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="9" height="9" fill="#f25022"/>
+          <rect x="11" y="1" width="9" height="9" fill="#7fba00"/>
+          <rect x="1" y="11" width="9" height="9" fill="#00a4ef"/>
+          <rect x="11" y="11" width="9" height="9" fill="#ffb900"/>
+        </svg>
+        Log in with Microsoft
+      </button>
+
+      <div class="or-label">or log in with your email</div>
+
+      <div class="field-wrap">
+        <input type="text" id="loginEmail" class="field-input" placeholder="Email address" autocomplete="off">
+      </div>
+      <div class="field-wrap">
+        <input type="password" id="loginPassword" class="field-input" placeholder="Password" autocomplete="off">
+      </div>
+
+      <div class="helper-links">
+        <a href="#first-time" onclick="return false;">First time logging in?</a>
+        <a href="#forgot" onclick="return false;">Forgot your password?</a>
+      </div>
+
+      <button type="button" class="login-submit" id="loginSubmitBtn">Log in</button>
+
+      <div class="error-banner" id="loginError">Incorrect Username or Password</div>
+
+      <div class="trouble-note">
+        Trouble logging in? Click <a href="#help" onclick="return false;">here</a> for help
+      </div>
+
+      <div class="login-footer">
+        <span>Powered by</span>
+        <img src="arbor-logo.png" alt="Arbor">
+      </div>
+    </div>
+  </div>
+
+  <div id="dashboard-view">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-ths-box">
+          <img src="ths-logo.png" alt="Tottington High School">
+        </div>
+        <div class="topbar-link">My Items &#9662;</div>
+        <div class="topbar-link">Students &#9662;</div>
+        <div class="topbar-link">School &#9662;</div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="search-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#888888" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" placeholder="Search or ask...">
+        </div>
+        <div class="topbar-arbor-box">
+          <img src="arbor-logo.png" alt="Arbor">
+        </div>
+      </div>
+    </header>
+
+    <aside class="sidebar">
+      <div class="sidebar-btn" onclick="return false;">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Home</span>
+      </div>
+      <div class="sidebar-btn" onclick="return false;">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9 9 9 12 2"/></svg>
+        <span>Favourites</span>
+      </div>
+      <div class="sidebar-btn" onclick="return false;">
+        <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span>Notifications</span>
+      </div>
+      <div class="sidebar-btn" onclick="return false;">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>My Calendar</span>
+      </div>
+      <div class="sidebar-btn alert-btn" onclick="return false;">
+        <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13" stroke="#ffffff"/><circle cx="12" cy="17" r="0.8" fill="#ffffff"/></svg>
+        <span>Emergency Alert</span>
+      </div>
+      <div class="sidebar-btn" onclick="return false;">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 1 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>Help &amp; Learn with Arbor</span>
+      </div>
+      <div class="sidebar-btn logout-btn" id="signOutBtn">
+        <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span>Sign Out</span>
+      </div>
+    </aside>
+
+    <main class="dashboard-body">
+      <div>
+        <div class="card-box">
+          <div class="card-header">Favourites</div>
+          <ul class="fav-menu">
+            <li>Attendance <span class="star-icon">&#9733;</span></li>
+            <li>Behavioural Incidents Reporting <span class="star-icon">&#9733;</span></li>
+            <li>Browse Staff <span class="star-icon">&#9733;</span></li>
+            <li>Browse Students <span class="star-icon">&#9733;</span></li>
+            <li>Create ad hoc intervention <span class="star-icon">&#9733;</span></li>
+            <li>Create assignment <span class="star-icon">&#9733;</span></li>
+            <li>Create event <span class="star-icon">&#9733;</span></li>
+            <li>Create intervention <span class="star-icon">&#9733;</span></li>
+            <li>Issue detention <span class="star-icon">&#9733;</span></li>
+            <li>Log behaviour incident <span class="star-icon">&#9733;</span></li>
+            <li>My account <span class="star-icon">&#9733;</span></li>
+          </ul>
+        </div>
+
+        <div class="card-box">
+          <div class="card-header">My Calendar</div>
+          <div class="calendar-placeholder">No calendar events scheduled yet.</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="widgets-row">
+          <div class="card-box">
+            <div class="card-header">To Do <span class="count-muted">(0)</span></div>
+            <div class="widget-empty">
+              <div>
+                <h4>All caught up!</h4>
+                <p>There are no tasks assigned to you right now.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-box">
+            <div class="card-header">Alerts <span class="count-muted">(0)</span></div>
+            <div class="widget-empty">
+              <svg width="46" height="46" viewBox="0 0 64 64" fill="none" stroke="#333333" stroke-width="2">
+                <path d="M16 24h26v20a10 10 0 0 1-10 10h-6a10 10 0 0 1-10-10V24z" fill="#ffffff"/>
+                <path d="M42 28h6a5 5 0 0 1 0 10h-6"/>
+                <line x1="20" y1="30" x2="38" y2="30" stroke="#6ab219" stroke-width="3"/>
+                <line x1="20" y1="37
