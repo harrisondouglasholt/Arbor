@@ -6,22 +6,24 @@
   <title>Welcome to Arbor — Tottington High School</title>
   <style>
     :root {
-      --green: #6ab219;
-      --green-hover: #579612;
-      --green-tint: #f4faec;
-      --header-bg: #3b3b3b;
-      --header-sub: #4b4b4b;
-      --page-bg: #f4f5f6;
+      --arbor-green: #6ab219;
+      --arbor-green-dark: #559611;
+      --arbor-green-soft: #f2f9ea;
+      --timetable-green: #8cc63f;
+      --topbar-bg: #3b3b3b;
+      --topbar-border: #2a2a2a;
+      --topbar-pill: #4d4d4d;
+      --canvas-bg: #f5f5f5;
       --login-bg: #fbfaf8;
       --card-bg: #ffffff;
-      --card-head: #efefef;
+      --card-header: #efefef;
       --border: #dcdcdc;
-      --border-soft: #ebebeb;
-      --text: #2f2f2f;
-      --muted: #666666;
+      --border-light: #ebebeb;
+      --ink: #333333;
+      --ink-muted: #666666;
+      --link: #1677b3;
       --danger: #c62828;
       --amber: #c99200;
-      --blue: #1677b3;
     }
 
     * {
@@ -33,12 +35,13 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--login-bg);
-      color: var(--text);
+      color: var(--ink);
+      font-size: 12.5px;
       line-height: 1.45;
       min-height: 100vh;
     }
 
-    /* ================= LOGIN ================= */
+    /* ================= LOGIN SCREEN ================= */
     #login-view {
       min-height: 100vh;
       display: flex;
@@ -48,18 +51,18 @@
       background-color: var(--login-bg);
     }
 
-    .login-card {
+    .login-panel {
       width: 100%;
       max-width: 430px;
       background: var(--card-bg);
-      border: 1px solid #e7e5df;
+      border: 1px solid #e6e3dc;
       border-radius: 6px;
-      padding: 36px 40px 32px;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+      padding: 36px 40px 30px;
+      box-shadow: 0 3px 16px rgba(0, 0, 0, 0.05);
       text-align: center;
     }
 
-    .login-logo {
+    .login-crest {
       width: 78px;
       height: 78px;
       margin: 0 auto 8px;
@@ -68,100 +71,96 @@
       justify-content: center;
     }
 
-    .login-logo img {
+    .login-crest img {
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
     }
 
-    .school-initials {
+    .login-code {
       font-size: 13px;
       font-weight: 700;
       color: #444444;
       margin-bottom: 14px;
-      letter-spacing: 0.3px;
     }
 
-    .login-title {
+    .login-heading {
       font-family: Georgia, "Times New Roman", Times, serif;
       font-size: 32px;
       font-weight: 500;
-      color: #383838;
+      color: #3a3a3a;
       margin-bottom: 22px;
       letter-spacing: -0.2px;
     }
 
-    .ms-btn {
+    .ms-signin {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
       padding: 10px 14px;
-      background: #ffffff;
-      border: 1.5px solid var(--green);
-      color: var(--green-hover);
+      background: var(--card-bg);
+      border: 1.5px solid var(--arbor-green);
+      color: var(--arbor-green-dark);
       font-size: 13.5px;
       font-weight: 600;
       border-radius: 3px;
       cursor: pointer;
-      transition: background-color 0.15s ease;
     }
 
-    .ms-btn:hover {
-      background: var(--green-tint);
+    .ms-signin:hover {
+      background: var(--arbor-green-soft);
     }
 
-    .or-text {
+    .or-divider {
       font-size: 12px;
-      color: var(--muted);
+      color: var(--ink-muted);
       margin: 16px 0 12px;
     }
 
-    .login-field {
+    .login-input {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid #cfd5dd;
       border-radius: 3px;
-      font-size: 13.5px;
-      color: var(--text);
-      margin-bottom: 12px;
-      background: #ffffff;
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--card-bg);
+      margin-bottom: 11px;
       outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .login-field:focus {
-      border-color: var(--green);
+    .login-input:focus {
+      border-color: var(--arbor-green);
       box-shadow: 0 0 0 2px rgba(106, 178, 25, 0.14);
     }
 
-    .login-submit {
+    .login-btn {
       width: 100%;
       padding: 10.5px 14px;
-      background: var(--green);
+      background: var(--arbor-green);
       color: #ffffff;
       border: none;
       border-radius: 3px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: background-color 0.15s ease;
     }
 
-    .login-submit:hover {
-      background: var(--green-hover);
+    .login-btn:hover {
+      background: var(--arbor-green-dark);
     }
 
-    .login-err {
+    .login-error {
       display: none;
       margin-top: 10px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--danger);
     }
 
-    .login-hint {
+    .login-creds {
       margin-top: 16px;
       padding: 10px 12px;
       background: #f8f9fa;
@@ -173,186 +172,225 @@
       line-height: 1.55;
     }
 
-    .login-footer {
-      margin-top: 22px;
-      padding-top: 14px;
+    .login-powered {
+      margin-top: 20px;
+      padding-top: 12px;
       border-top: 1px solid #f0f0f0;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      font-size: 12px;
-      color: var(--muted);
+      font-size: 11.5px;
+      color: var(--ink-muted);
     }
 
-    .login-footer img {
+    .login-powered img {
       height: 24px;
       object-fit: contain;
     }
 
-    /* ================= DASHBOARD SHELL ================= */
-    #dash-view {
+    /* ================= ARBOR WORKSPACE ================= */
+    #app-view {
       display: none;
       min-height: 100vh;
-      background: var(--page-bg);
-      font-size: 12.5px;
+      background-color: var(--canvas-bg);
     }
 
-    .topbar {
-      background: var(--header-bg);
-      color: #ffffff;
-      padding: 7px 14px 7px 10px;
+    /* Top Header Bar */
+    .arbor-header {
+      background-color: var(--topbar-bg);
+      border-bottom: 1px solid var(--topbar-border);
+      color: #e6e6e6;
+      padding: 6px 14px 6px 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      border-bottom: 1px solid #2b2b2b;
     }
 
-    .top-left, .top-right {
+    .header-left {
       display: flex;
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
     }
 
-    .brand-chip {
+    .header-crest-box {
       background: #ffffff;
-      height: 36px;
-      min-width: 42px;
+      height: 40px;
+      min-width: 46px;
       padding: 3px 8px;
-      border-radius: 3px;
+      border-radius: 2px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .brand-chip img {
-      max-height: 30px;
-      max-width: 92px;
+    .header-crest-box img {
+      max-height: 34px;
+      max-width: 90px;
       object-fit: contain;
     }
 
-    .arbor-chip {
-      background: #ffffff;
-      height: 26px;
-      padding: 2px 7px;
-      border-radius: 3px;
-      display: flex;
-      align-items: center;
-    }
-
-    .arbor-chip img {
-      max-height: 20px;
-      object-fit: contain;
-    }
-
-    .school-line {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .header-school-name {
       font-size: 13px;
       font-weight: 700;
       color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .role-badge {
-      background: var(--green);
+    .header-role-tag {
+      background: var(--arbor-green);
       color: #ffffff;
       font-size: 10px;
       font-weight: 700;
-      padding: 1.5px 7px;
-      border-radius: 3px;
-      letter-spacing: 0.4px;
+      padding: 1px 6px;
+      border-radius: 2px;
       text-transform: uppercase;
+      letter-spacing: 0.35px;
     }
 
-    .nav-bar {
+    .header-nav {
       display: flex;
       align-items: center;
       gap: 4px;
       flex-wrap: wrap;
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
-    .nav-tab {
-      background: var(--header-sub);
-      color: #e5e7eb;
-      border: 1px solid #5e5e5e;
-      padding: 4px 10px;
-      border-radius: 3px;
+    .header-nav-btn {
+      background: var(--topbar-pill);
+      color: #e2e2e2;
+      border: 1px solid #606060;
+      padding: 3px 9px;
+      border-radius: 2px;
       font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: background-color 0.15s ease;
     }
 
-    .nav-tab:hover {
-      background: #5b5b5b;
+    .header-nav-btn:hover {
+      background: #5c5c5c;
       color: #ffffff;
     }
 
-    .nav-tab.active {
-      background: var(--green);
-      border-color: var(--green);
+    .header-nav-btn.active {
+      background: var(--arbor-green);
+      border-color: var(--arbor-green);
       color: #ffffff;
     }
 
-    .top-btn {
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: #d0d0d0;
+    }
+
+    .header-action-link {
+      color: #9dd1f1;
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-size: 11px;
+      padding: 0;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-search {
       background: #4e4e4e;
-      color: #f3f4f6;
       border: 1px solid #666666;
-      padding: 5px 10px;
-      border-radius: 3px;
+      border-radius: 14px;
+      padding: 3px 11px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 240px;
+    }
+
+    .header-search input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ffffff;
       font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
+      width: 100%;
     }
 
-    .top-btn:hover {
-      background: #5f5f5f;
+    .header-search input::placeholder {
+      color: #bbbbbb;
     }
 
-    .page-wrap {
-      max-width: 1460px;
+    .header-arbor-box {
+      background: #ffffff;
+      height: 24px;
+      padding: 2px 7px;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-arbor-box img {
+      max-height: 19px;
+      object-fit: contain;
+    }
+
+    /* Main Content Container */
+    .workspace-wrap {
+      max-width: 1520px;
       margin: 0 auto;
-      padding: 14px;
+      padding: 12px 14px 28px;
     }
 
-    .dash-grid {
+    .overview-layout {
       display: grid;
-      grid-template-columns: 245px 1fr;
+      grid-template-columns: 240px 1fr;
       gap: 12px;
       align-items: start;
     }
 
-    .grid-3 {
+    .three-col {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
       margin-bottom: 12px;
     }
 
-    .grid-2 {
+    .two-col {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
 
-    .card {
+    .arbor-card {
       background: var(--card-bg);
       border: 1px solid var(--border);
-      border-radius: 3px;
+      border-radius: 2px;
       margin-bottom: 12px;
       overflow: hidden;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
     }
 
-    .card-head {
-      background: var(--card-head);
+    .arbor-card-head {
+      background: var(--card-header);
       border-bottom: 1px solid var(--border);
-      padding: 7px 12px;
+      padding: 7px 11px;
       font-size: 12px;
       font-weight: 700;
       color: #3f3f3f;
@@ -362,85 +400,171 @@
       gap: 8px;
     }
 
-    .card-body {
+    .arbor-card-body {
       padding: 12px;
     }
 
-    .fav-row {
-      padding: 7px 12px;
-      border-bottom: 1px solid var(--border-soft);
+    .fav-item {
+      padding: 7px 11px;
+      border-bottom: 1px solid var(--border-light);
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       font-size: 12px;
-      color: #374151;
+      color: #3a3a3a;
       cursor: pointer;
     }
 
-    .fav-row:last-child {
+    .fav-item:last-child {
       border-bottom: none;
     }
 
-    .fav-row:hover {
-      background: #f9fafb;
+    .fav-item:hover {
+      background: #fafafa;
     }
 
-    .cal-pill {
-      background: #8cc63f;
+    .fav-star {
+      color: #c2c2c2;
+      font-size: 13px;
+    }
+
+    .cal-group {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .cal-group:last-child {
+      border-bottom: none;
+    }
+
+    .cal-date-label {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-bottom: 5px;
+    }
+
+    .cal-event {
+      background: var(--timetable-green);
       color: #ffffff;
       font-size: 11px;
       font-weight: 600;
       padding: 4px 8px;
       border-radius: 2px;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
-    .cal-pill:last-child {
+    .cal-event:last-child {
       margin-bottom: 0;
     }
 
-    .stat-block {
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border-soft);
+    .widget-empty-box {
+      padding: 20px 14px;
+      min-height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
     }
 
-    .stat-block:last-child {
+    .widget-empty-box h4 {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #333333;
+      margin-bottom: 3px;
+    }
+
+    .widget-empty-box p {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .scope-tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+
+    .scope-tab {
+      background: #e6e6e6;
+      border: 1px solid #d4d4d4;
+      border-bottom: none;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #555555;
+      border-radius: 2px 2px 0 0;
+      cursor: pointer;
+    }
+
+    .scope-tab.active {
+      background: var(--card-bg);
+      color: #222222;
+      border-color: var(--border);
+    }
+
+    .filter-strip {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 0.8fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .filter-ctrl {
+      background: var(--card-bg);
+      border: 1px solid #cccccc;
+      border-radius: 2px;
+      padding: 6px 9px;
+      font-size: 12px;
+      color: #444444;
+      width: 100%;
+    }
+
+    .three-col .arbor-card-head {
+      justify-content: center;
+    }
+
+    .metric-row {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .metric-row:last-child {
       border-bottom: none;
     }
 
-    .stat-name {
+    .metric-title {
       font-size: 12px;
       font-weight: 600;
       color: #333333;
       margin-bottom: 6px;
     }
 
-    .stat-num {
+    .metric-figure {
       font-size: 28px;
       font-weight: 700;
       color: #555555;
       line-height: 1.05;
     }
 
-    .stat-num.green {
-      color: var(--green-hover);
+    .metric-figure.green {
+      color: var(--arbor-green-dark);
     }
 
-    .stat-num.amber {
+    .metric-figure.amber {
       color: var(--amber);
     }
 
-    .stat-meta {
+    .metric-note {
       font-size: 11px;
-      color: var(--blue);
+      color: var(--link);
       margin-top: 4px;
     }
 
-    .section-pane {
+    .module-pane {
       display: none;
     }
 
-    .section-pane.active {
+    .module-pane.active {
       display: block;
     }
 
@@ -452,41 +576,32 @@
 
     th, td {
       padding: 8px 10px;
-      border-bottom: 1px solid #e5e7eb;
+      border-bottom: 1px solid #e6e6e6;
       text-align: left;
     }
 
     th {
-      background: #f9fafb;
+      background: #f9f9f9;
       font-weight: 700;
-      color: #374151;
+      color: #3a3a3a;
     }
 
-    .ctrl {
-      padding: 6px 9px;
-      border: 1px solid #cbd5e1;
-      border-radius: 3px;
-      font-size: 12px;
-      background: #ffffff;
-      color: var(--text);
-    }
-
-    .btn-save {
-      background: var(--green);
+    .btn-arbor {
+      background: var(--arbor-green);
       color: #ffffff;
       border: none;
       padding: 6px 12px;
-      border-radius: 3px;
+      border-radius: 2px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .btn-save:hover {
-      background: var(--green-hover);
+    .btn-arbor:hover {
+      background: var(--arbor-green-dark);
     }
 
-    .tag {
+    .status-pill {
       display: inline-block;
       padding: 2px 7px;
       border-radius: 999px;
@@ -494,64 +609,66 @@
       font-weight: 700;
     }
 
-    .tag-ok { background: #dcfce7; color: #166534; }
-    .tag-warn { background: #fef3c7; color: #92400e; }
-    .tag-bad { background: #fee2e2; color: #991b1b; }
+    .pill-good { background: #dcfce7; color: #166534; }
+    .pill-warn { background: #fef3c7; color: #92400e; }
+    .pill-alert { background: #fee2e2; color: #991b1b; }
 
-    .desk-grid {
+    .seating-cards {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
     }
 
-    .desk-box {
-      border: 1px solid #d5dbe2;
-      border-radius: 4px;
+    .seating-desk {
+      border: 1px solid #d5d5d5;
+      border-radius: 3px;
       padding: 10px 12px;
       background: #fafafa;
       cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
-    .desk-box:hover {
-      border-color: var(--green);
-      background: var(--green-tint);
+    .seating-desk:hover {
+      border-color: var(--arbor-green);
+      background: var(--arbor-green-soft);
     }
 
-    .notice-banner {
+    .toast-bar {
       position: fixed;
       right: 16px;
       bottom: 16px;
-      background: #222222;
+      background: #2b2b2b;
       color: #ffffff;
       padding: 9px 14px;
-      border-radius: 4px;
+      border-radius: 3px;
       font-size: 12px;
       font-weight: 600;
       display: none;
-      z-index: 99;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      z-index: 120;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
     }
 
-    @media (max-width: 960px) {
-      .dash-grid, .grid-3, .grid-2, .desk-grid {
+    @media (max-width: 980px) {
+      .overview-layout, .three-col, .two-col, .filter-strip, .seating-cards {
         grid-template-columns: 1fr;
+      }
+      .header-search {
+        width: 180px;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- LOGIN VIEW -->
+  <!-- ================= LOGIN VIEW ================= -->
   <div id="login-view">
-    <div class="login-card">
-      <div class="login-logo">
+    <div class="login-panel">
+      <div class="login-crest">
         <img src="ths-logo.png" alt="Tottington High School Logo" />
       </div>
-      <div class="school-initials">THS</div>
-      <h1 class="login-title">Welcome to Arbor</h1>
+      <div class="login-code">THS</div>
+      <h1 class="login-heading">Welcome to Arbor</h1>
 
-      <button type="button" class="ms-btn" id="msBtn">
+      <button type="button" class="ms-signin" id="msLoginBtn">
         <svg width="16" height="16" viewBox="0 0 21 21">
           <rect x="1" y="1" width="9" height="9" fill="#f25022" />
           <rect x="11" y="1" width="9" height="9" fill="#7fba00" />
@@ -561,140 +678,147 @@
         Log in with Microsoft
       </button>
 
-      <div class="or-text">or log in with your email</div>
+      <div class="or-divider">or log in with your email</div>
 
-      <input type="text" id="emailInp" class="login-field" placeholder="Email address" autocomplete="off" />
-      <input type="password" id="passInp" class="login-field" placeholder="Password" autocomplete="off" />
-      <button type="button" class="login-submit" id="loginBtn">Log in</button>
+      <input type="text" id="loginEmail" class="login-input" placeholder="Email address" autocomplete="off" />
+      <input type="password" id="loginPassword" class="login-input" placeholder="Password" autocomplete="off" />
+      <button type="button" class="login-btn" id="loginSubmitBtn">Log in</button>
 
-      <div class="login-err" id="errBox">Incorrect Username or Password</div>
+      <div class="login-error" id="loginError">Incorrect Username or Password</div>
 
-      <div class="login-hint">
-        <strong>Tottington High School Sign-In:</strong><br />
+      <div class="login-creds">
+        <strong>Tottington High School Accounts:</strong><br />
         • <strong>SLT:</strong> harrisondouglasholt@ths.set.org / BL8tott24<br />
         • <strong>Teacher:</strong> thssupply01@ths.set.org / THSSupply01-2027<br />
         • <strong>Parent:</strong> claire.evans@example.co.uk / ParentPass-2027
       </div>
 
-      <div class="login-footer">
+      <div class="login-powered">
         <span>Powered by</span>
         <img src="arbor-logo.png" alt="Arbor" />
       </div>
     </div>
   </div>
 
-  <!-- DASHBOARD VIEW -->
-  <div id="dash-view">
-    <header class="topbar">
-      <div class="top-left">
-        <div class="brand-chip"><img src="ths-logo.png" alt="Tottington High School" /></div>
+  <!-- ================= DASHBOARD VIEW ================= -->
+  <div id="app-view">
+    <header class="arbor-header">
+      <div class="header-left">
+        <div class="header-crest-box">
+          <img src="ths-logo.png" alt="Tottington High School" />
+        </div>
         <div>
-          <div class="school-line">
+          <div class="header-school-name">
             <span>Tottington High School</span>
-            <span class="role-badge" id="roleBadge">SLT</span>
+            <span class="header-role-tag" id="roleBadge">SLT</span>
           </div>
-          <div class="nav-bar">
-            <button type="button" class="nav-tab active" data-pane="overview">Dashboard</button>
-            <button type="button" class="nav-tab" data-pane="register">Register</button>
-            <button type="button" class="nav-tab" data-pane="seating">Seating Plan</button>
-            <button type="button" class="nav-tab" data-pane="student360">Student 360</button>
-            <button type="button" class="nav-tab" data-pane="behaviour">Behaviour</button>
-            <button type="button" class="nav-tab" data-pane="markbook">Markbook</button>
-            <button type="button" class="nav-tab" data-pane="comms">Comms &amp; Meals</button>
-          </div>
+          <nav class="header-nav">
+            <button type="button" class="header-nav-btn active" data-pane="overview">Dashboard</button>
+            <button type="button" class="header-nav-btn" data-pane="register">Attendance Register</button>
+            <button type="button" class="header-nav-btn" data-pane="seating">Seating Plan</button>
+            <button type="button" class="header-nav-btn" data-pane="student360">Student 360</button>
+            <button type="button" class="header-nav-btn" data-pane="behaviour">Behaviour</button>
+            <button type="button" class="header-nav-btn" data-pane="markbook">Markbook</button>
+            <button type="button" class="header-nav-btn" data-pane="comms">Comms &amp; Meals</button>
+          </nav>
         </div>
       </div>
 
-      <div class="top-right">
-        <span id="userLabel" style="font-size:12px;">Signed in</span>
-        <div class="arbor-chip"><img src="arbor-logo.png" alt="Arbor" /></div>
-        <button type="button" class="top-btn" id="resetBtn">Reset</button>
-        <button type="button" class="top-btn" id="logoutBtn">Sign out</button>
+      <div class="header-right">
+        <div class="header-meta">
+          <span id="userNameLabel">Staff Member</span>
+          <button type="button" class="header-action-link" id="signOutBtn">Sign out</button>
+          <span>|</span>
+          <button type="button" class="header-action-link" id="resetDataBtn">Reset data</button>
+        </div>
+        <div class="header-controls">
+          <div class="header-search">
+            <span>&#128269;</span>
+            <input type="text" id="quickSearchInp" placeholder="Search students or favourites..." />
+          </div>
+          <div class="header-arbor-box">
+            <img src="arbor-logo.png" alt="Arbor" />
+          </div>
+        </div>
       </div>
     </header>
 
-    <div class="page-wrap">
-      <!-- OVERVIEW -->
-      <section id="pane-overview" class="section-pane active">
-        <div class="dash-grid">
+    <div class="workspace-wrap">
+      <!-- OVERVIEW PANE -->
+      <section id="pane-overview" class="module-pane active">
+        <div class="overview-layout">
           <div>
-            <div class="card">
-              <div class="card-head">Favourites</div>
-              <div class="fav-row" data-jump="register">Attendance Register <span>&#9733;</span></div>
-              <div class="fav-row" data-jump="behaviour">Log Behaviour Incident <span>&#9733;</span></div>
-              <div class="fav-row" data-jump="seating">Seating Plan <span>&#9733;</span></div>
-              <div class="fav-row" data-jump="student360">Browse Students (360) <span>&#9733;</span></div>
-              <div class="fav-row" data-jump="markbook">Assessment Markbook <span>&#9733;</span></div>
-              <div class="fav-row" data-jump="comms">Comms &amp; Meal Ledger <span>&#9733;</span></div>
+            <div class="arbor-card">
+              <div class="arbor-card-head">Favourites &#9432;</div>
+              <div id="favList">
+                <div class="fav-item" data-jump="register">Attendance Register <span class="fav-star">&#9733;</span></div>
+                <div class="fav-item" data-jump="behaviour">Log Behaviour Incident <span class="fav-star">&#9733;</span></div>
+                <div class="fav-item" data-jump="seating">Seating Plan <span class="fav-star">&#9733;</span></div>
+                <div class="fav-item" data-jump="student360">Browse Students (360) <span class="fav-star">&#9733;</span></div>
+                <div class="fav-item" data-jump="markbook">Assessment Markbook <span class="fav-star">&#9733;</span></div>
+                <div class="fav-item" data-jump="comms">Comms &amp; Meal Ledger <span class="fav-star">&#9733;</span></div>
+              </div>
             </div>
 
-            <div class="card">
-              <div class="card-head">My Calendar</div>
-              <div class="card-body">
-                <div class="cal-pill">09:00 - 10:00 Period 1: 9A/Sc1 (S12)</div>
-                <div class="cal-pill">10:00 - 11:00 Period 2: 9B/Ma2 (M04)</div>
-                <div class="cal-pill">14:00 - 15:00 Period 5: Year 9 Pastoral</div>
+            <div class="arbor-card">
+              <div class="arbor-card-head">My Calendar &#9656;</div>
+              <div class="cal-group">
+                <div class="cal-date-label">Today</div>
+                <div class="cal-event">09:00 - 10:00 Period 1: 9A/Sc1 (S12)</div>
+                <div class="cal-event">10:00 - 11:00 Period 2: 9B/Ma2 (M04)</div>
+              </div>
+              <div class="cal-group">
+                <div class="cal-date-label">Tomorrow</div>
+                <div class="cal-event">09:00 - 10:00 Period 1: 9A/Sc1 (S12)</div>
               </div>
             </div>
           </div>
 
           <div>
-            <div class="grid-3">
-              <div class="card">
-                <div class="card-head">To Do <span id="todoNum">(0)</span></div>
-                <div class="card-body" id="todoBody">All caught up!</div>
+            <div class="three-col">
+              <div class="arbor-card">
+                <div class="arbor-card-head">To Do <span id="todoBadge">(0)</span></div>
+                <div class="widget-empty-box" id="todoBox">
+                  <div><h4>All caught up!</h4><p>No tasks assigned right now.</p></div>
+                </div>
               </div>
-              <div class="card">
-                <div class="card-head">Alerts <span id="alertNum">(0)</span></div>
-                <div class="card-body" id="alertBody">All clear!</div>
+
+              <div class="arbor-card">
+                <div class="arbor-card-head">Alerts <span id="alertBadge">(0)</span></div>
+                <div class="widget-empty-box" id="alertBox">
+                  <div><h4>All clear!</h4><p>No alerts for you right now.</p></div>
+                </div>
               </div>
-              <div class="card">
-                <div class="card-head">School Notices <span id="noticeNum">(0)</span></div>
-                <div class="card-body" id="noticeBody">All quiet!</div>
+
+              <div class="arbor-card">
+                <div class="arbor-card-head">School Notices <span id="noticeBadge">(0)</span></div>
+                <div class="widget-empty-box" id="noticeBox">
+                  <div><h4>All quiet!</h4><p>No school notices today.</p></div>
+                </div>
               </div>
             </div>
 
-            <div class="grid-3">
-              <div class="card">
-                <div class="card-head">Attendance</div>
-                <div class="stat-block">
-                  <div class="stat-name">Current Enrolment</div>
-                  <div class="stat-num" id="statEnrol">0</div>
-                </div>
-                <div class="stat-block">
-                  <div class="stat-name">Recorded Attendance</div>
-                  <div class="stat-num amber" id="statAttPct">0%</div>
-                  <div class="stat-meta" id="statAbsentee">0 persistent absentees (&lt;90%)</div>
-                </div>
-                <div class="stat-block">
-                  <div class="stat-name">Register Marks Logged</div>
-                  <div class="stat-num" id="statRegCount">0</div>
-                </div>
-              </div>
+            <div class="scope-tabs">
+              <button type="button" class="scope-tab active" id="tabMyStudents">My Students</button>
+              <button type="button" class="scope-tab" id="tabWholeSchool">Whole School</button>
+            </div>
 
-              <div class="card">
-                <div class="card-head">Behaviour</div>
-                <div class="stat-block">
-                  <div class="stat-name">Positive Points</div>
-                  <div class="stat-num green" id="statPos">0</div>
-                </div>
-                <div class="stat-block">
-                  <div class="stat-name">Negative Logs</div>
-                  <div class="stat-num amber" id="statNeg">0</div>
-                  <div class="stat-meta" id="statDet">Detentions issued: 0</div>
-                </div>
-                <div class="stat-block">
-                  <div class="stat-name">Safeguarding Notes</div>
-                  <div class="stat-num" id="statSg">0</div>
-                </div>
-              </div>
+            <div class="filter-strip">
+              <input type="text" class="filter-ctrl" id="groupFilterInp" placeholder="Search groups and courses e.g. Science or Year 9" />
+              <select class="filter-ctrl">
+                <option>Select demographics</option>
+                <option>SEN Support</option>
+                <option>Pupil Premium</option>
+              </select>
+              <select class="filter-ctrl">
+                <option>View: All</option>
+                <option>View: Summary</option>
+              </select>
+            </div>
 
-              <div class="card">
-                <div class="card-head">Attainment</div>
-                <div class="stat-block">
-                  <div class="stat-name">Greater Depth</div>
-                  <div class="stat-num green" id="statGD">0%</div>
-                </div>
-                <div class="stat-block">
-                  <div class="stat-name">At Expected Target</div>
-                  <div class="stat-num green" id="statExp">0%</div>
+            <div class="three-col">
+              <div class="arbor-card">
+                <div class="arbor-card-head">Attendance</div>
+                <div class="metric-row">
+                  <div class="metric-title">Current Enrolment</div>
+                  <div class="metric-figure
