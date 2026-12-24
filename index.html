@@ -3,39 +3,51 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Welcome to Arbor</title>
+  <title>Welcome to Arbor — Tottington High School</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: Arial, Helvetica, sans-serif; background: #fbfaf8; color: #333333; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #fbfaf8;
+      color: #333333;
+      min-height: 100vh;
+    }
+
+    /* ================= LOGIN SCREEN ================= */
     #login-screen {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
+      background-color: #fbfaf8;
     }
 
-    .login-box {
+    .login-card {
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       background: #ffffff;
-      padding: 36px;
+      padding: 38px 42px 34px;
       border-radius: 6px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 2px 14px rgba(0, 0, 0, 0.06);
       text-align: center;
     }
 
-    .login-ths {
-      width: 80px;
-      height: 80px;
+    .login-ths-wrap {
+      width: 84px;
+      height: 84px;
       margin: 0 auto 8px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .login-ths img {
+    .login-ths-wrap img {
       max-width: 100%;
       max-height: 100%;
       width: auto;
@@ -43,12 +55,28 @@
       object-fit: contain;
     }
 
-    .ths-code { font-size: 13px; margin-bottom: 16px; color: #333333; }
-    h1 { font-family: Georgia, serif; font-size: 32px; font-weight: 500; color: #3c3c3c; margin-bottom: 24px; }
+    .login-school-code {
+      font-size: 13px;
+      font-weight: 600;
+      color: #444444;
+      margin-bottom: 16px;
+    }
+
+    .login-heading {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 34px;
+      font-weight: 500;
+      color: #3c3c3c;
+      margin-bottom: 28px;
+    }
 
     .ms-btn {
       width: 100%;
-      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 16px;
       background: #ffffff;
       border: 1.5px solid #68b118;
       color: #559c0b;
@@ -56,21 +84,35 @@
       font-weight: 600;
       border-radius: 3px;
       cursor: pointer;
-      margin-bottom: 18px;
     }
 
-    .or-sep { font-size: 12px; color: #555555; margin-bottom: 14px; }
+    .ms-btn:hover {
+      background: #f4faec;
+    }
 
-    .inp {
+    .or-label {
+      font-size: 12.5px;
+      color: #555555;
+      margin: 20px 0 16px;
+    }
+
+    .login-input {
       width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #cccccc;
+      padding: 11px 12px;
+      border: 1px solid #d1d5db;
       border-radius: 3px;
-      font-size: 14px;
+      font-size: 13.5px;
       margin-bottom: 12px;
+      color: #333333;
+      background: #ffffff;
+      outline: none;
     }
 
-    .sub-btn {
+    .login-input:focus {
+      border-color: #68b118;
+    }
+
+    .login-submit {
       width: 100%;
       padding: 11px;
       background: #6ab219;
@@ -82,214 +124,397 @@
       cursor: pointer;
     }
 
-    .err-txt {
-      display: none;
-      margin-top: 12px;
-      color: #d93025;
-      font-size: 13px;
-      font-weight: 600;
+    .login-submit:hover {
+      background: #5c9c15;
     }
 
-    .powered-by {
-      margin-top: 24px;
-      font-size: 12px;
-      color: #555555;
+    .login-error {
+      display: none;
+      margin-top: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #d93025;
+    }
+
+    .login-footer {
+      margin-top: 28px;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
+      font-size: 12px;
+      color: #555555;
     }
 
-    .powered-by img { height: 26px; width: auto; object-fit: contain; }
+    .login-footer img {
+      height: 26px;
+      width: auto;
+      object-fit: contain;
+    }
 
-    #dashboard-screen { display: none; min-height: 100vh; background: #f4f4f4; }
+    /* ================= ARBOR DASHBOARD ================= */
+    #dashboard-screen {
+      display: none;
+      min-height: 100vh;
+      background-color: #f5f5f5;
+      color: #333333;
+      font-size: 12.5px;
+    }
 
-    .top-bar {
-      background: #363636;
-      color: #ffffff;
-      height: 48px;
-      padding: 0 16px;
+    /* Top Navigation Bar */
+    .arbor-topbar {
+      background-color: #3b3b3b;
+      height: 50px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding: 0 14px 0 8px;
+      color: #e6e6e6;
     }
 
-    .top-left, .top-right { display: flex; align-items: center; gap: 14px; }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      height: 100%;
+    }
 
-    .logo-chip {
+    .topbar-ths-chip {
       background: #ffffff;
-      height: 34px;
+      height: 42px;
+      min-width: 48px;
       padding: 3px 8px;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .topbar-ths-chip img {
+      max-height: 36px;
+      max-width: 96px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .topbar-brand-stack {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .school-title-row {
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .role-badge {
+      font-size: 10px;
+      font-weight: 600;
+      background: #555555;
+      color: #f3f4f6;
+      padding: 1px 6px;
+      border-radius: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .topbar-menus {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 12px;
+      color: #d4d4d4;
+    }
+
+    .topbar-menus span {
+      cursor: pointer;
+    }
+
+    .topbar-menus span:hover {
+      color: #ffffff;
+    }
+
+    .topbar-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .topbar-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      color: #cccccc;
+    }
+
+    .topbar-meta-row a {
+      color: #9ecae1;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .topbar-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .arbor-search-wrap {
+      background: #4e4e4e;
+      border: 1px solid #636363;
+      border-radius: 14px;
+      padding: 3px 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 300px;
+    }
+
+    .arbor-search-wrap input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ffffff;
+      font-size: 12px;
+      width: 100%;
+    }
+
+    .arbor-search-wrap input::placeholder {
+      color: #bbbbbb;
+    }
+
+    .topbar-arbor-chip {
+      background: #ffffff;
+      height: 24px;
+      padding: 2px 7px;
       border-radius: 3px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .logo-chip img { max-height: 28px; max-width: 90px; width: auto; height: auto; object-fit: contain; }
+    .topbar-arbor-chip img {
+      max-height: 19px;
+      width: auto;
+      object-fit: contain;
+    }
 
-    .top-nav { font-size: 13px; color: #eeeeee; }
-    .search-inp { padding: 5px 12px; border-radius: 14px; border: none; width: 220px; font-size: 12px; }
-    .out-btn { background: #555555; color: #ffffff; border: none; padding: 6px 10px; border-radius: 3px; font-size: 12px; cursor: pointer; }
-
-    .dash-grid {
+    /* Main Workspace Layout */
+    .workspace {
       display: grid;
-      grid-template-columns: 260px 1fr;
+      grid-template-columns: 245px 1fr;
+      gap: 12px;
+      padding: 12px 14px 28px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #dcdcdc;
+      border-radius: 2px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .card-header {
+      background: #efefef;
+      border-bottom: 1px solid #dcdcdc;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #444444;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-header .muted-count {
+      font-weight: 400;
+      color: #666666;
+    }
+
+    .fav-list {
+      list-style: none;
+    }
+
+    .fav-list li {
+      padding: 7px 12px;
+      border-bottom: 1px solid #eeeeee;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #3f3f3f;
+      cursor: pointer;
+    }
+
+    .fav-list li:last-child {
+      border-bottom: none;
+    }
+
+    .fav-list li:hover {
+      background: #fafafa;
+    }
+
+    .fav-star {
+      color: #c4c4c4;
+      font-size: 13px;
+    }
+
+    .cal-block {
+      padding: 8px 10px;
+      border-bottom: 1px solid #eeeeee;
+    }
+
+    .cal-block:last-child {
+      border-bottom: none;
+    }
+
+    .cal-day-label {
+      font-size: 11px;
+      color: #666666;
+      margin-bottom: 5px;
+    }
+
+    .cal-slot {
+      background: #8cc63f;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 2px;
+      margin-bottom: 4px;
+    }
+
+    .cal-slot:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Top Three Cards */
+    .top-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .widget-body {
+      padding: 22px 16px;
+      min-height: 118px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       gap: 14px;
-      padding: 14px;
+      text-align: left;
     }
 
-    .card { background: #ffffff; border: 1px solid #dcdcdc; border-radius: 3px; margin-bottom: 14px; overflow: hidden; }
-    .card-head { background: #efefef; border-bottom: 1px solid #dcdcdc; padding: 8px 12px; font-size: 13px; font-weight: 600; color: #444444; }
-    .list-row { padding: 8px 12px; border-bottom: 1px solid #eeeeee; font-size: 12.5px; }
-    .list-row:last-child { border-bottom: none; }
-    .empty-msg { padding: 20px; text-align: center; font-size: 12px; color: #555555; }
-
-    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 14px; }
-    .stat-box { padding: 14px; border-bottom: 1px solid #eeeeee; }
-    .stat-box:last-child { border-bottom: none; }
-    .stat-lbl { font-size: 12px; font-weight: 600; margin-bottom: 6px; }
-    .stat-val { font-size: 28px; font-weight: 600; color: #666666; }
-    .stat-note { font-size: 11px; color: #0b7bb5; margin-top: 4px; }
-
-    @media (max-width: 900px) {
-      .dash-grid, .row-3 { grid-template-columns: 1fr; }
-    }
-  </style>
-</head>
-<body>
-
-  <div id="login-screen">
-    <div class="login-box">
-      <div class="login-ths"><img src="ths-logo.png" alt="THS Logo"></div>
-      <div class="ths-code">THS</div>
-      <h1>Welcome to Arbor</h1>
-
-      <button type="button" class="ms-btn" onclick="showLoginError()">Log in with Microsoft</button>
-      <div class="or-sep">or log in with your email</div>
-
-      <input type="text" id="userInput" class="inp" placeholder="Email address" autocomplete="off">
-      <input type="password" id="passInput" class="inp" placeholder="Password" autocomplete="off">
-      <button type="button" class="sub-btn" onclick="runLogin()">Log in</button>
-
-      <div id="errDisplay" class="err-txt">Incorrect Username or Password</div>
-
-      <div class="powered-by">
-        <span>Powered by</span>
-        <img src="arbor-logo.png" alt="Arbor">
-      </div>
-    </div>
-  </div>
-
-  <div id="dashboard-screen">
-    <div class="top-bar">
-      <div class="top-left">
-        <div class="logo-chip"><img src="ths-logo.png" alt="THS"></div>
-        <span class="top-nav">My Items &#9662;</span>
-        <span class="top-nav">Students &#9662;</span>
-        <span class="top-nav">School &#9662;</span>
-      </div>
-      <div class="top-right">
-        <input type="text" class="search-inp" placeholder="Search or ask...">
-        <div class="logo-chip"><img src="arbor-logo.png" alt="Arbor"></div>
-        <button type="button" class="out-btn" onclick="runLogout()">Sign Out</button>
-      </div>
-    </div>
-
-    <div class="dash-grid">
-      <div>
-        <div class="card">
-          <div class="card-head">Favourites</div>
-          <div class="list-row">Attendance</div>
-          <div class="list-row">Behavioural Incidents Reporting</div>
-          <div class="list-row">Browse Staff</div>
-          <div class="list-row">Browse Students</div>
-          <div class="list-row">Create ad hoc intervention</div>
-          <div class="list-row">Create assignment</div>
-          <div class="list-row">Create event</div>
-          <div class="list-row">Create intervention</div>
-          <div class="list-row">Issue detention</div>
-          <div class="list-row">Log behaviour incident</div>
-          <div class="list-row">My account</div>
-        </div>
-        <div class="card">
-          <div class="card-head">My Calendar</div>
-          <div class="empty-msg">No calendar events scheduled yet.</div>
-        </div>
-      </div>
-
-      <div>
-        <div class="row-3">
-          <div class="card">
-            <div class="card-head">To Do (0)</div>
-            <div class="empty-msg"><strong>All caught up!</strong><br>There are no tasks assigned to you right now.</div>
-          </div>
-          <div class="card">
-            <div class="card-head">Alerts (0)</div>
-            <div class="empty-msg"><strong>All clear!</strong><br>There are no alerts for you right now.</div>
-          </div>
-          <div class="card">
-            <div class="card-head">School Notices (0)</div>
-            <div class="empty-msg"><strong>All quiet!</strong><br>There are no school notices today.</div>
-          </div>
-        </div>
-
-        <div class="row-3">
-          <div class="card">
-            <div class="card-head">Attendance</div>
-            <div class="stat-box"><div class="stat-lbl">Current Enrolment</div><div class="stat-val">0</div></div>
-            <div class="stat-box"><div class="stat-lbl">Whole School Attendance</div><div class="stat-val">0%</div><div class="stat-note">0% Today &middot; 0% This year</div></div>
-            <div class="stat-box"><div class="stat-lbl">Statutory Attendance</div><div class="stat-val">0%</div><div class="stat-note">0% Today &middot; 0% This year</div></div>
-          </div>
-
-          <div class="card">
-            <div class="card-head">Behaviour</div>
-            <div class="stat-box"><div class="stat-lbl">Level 5 Negative Incidents Per Week</div><div class="stat-val">0.0</div><div class="stat-note">Last 7d: 0 &middot; This year: 0</div></div>
-            <div class="stat-box"><div class="stat-lbl">Level 4 Negative Incidents Per Week</div><div class="stat-val">0.00</div><div class="stat-note">Last 7d: 0 &middot; This year: 0</div></div>
-            <div class="stat-box"><div class="stat-lbl">Level 3 Negative Incidents Per Week</div><div class="stat-val">0</div><div class="stat-note">Last 7d: 0 &middot; This year: 0</div></div>
-          </div>
-
-          <div class="card">
-            <div class="card-head">Attainment</div>
-            <div class="stat-box"><div class="stat-lbl">Above Target</div><div class="stat-val">0%</div></div>
-            <div class="stat-box"><div class="stat-lbl">At Target</div><div class="stat-val">0%</div></div>
-            <div class="stat-box"><div class="stat-lbl">Below Target</div><div class="stat-val">0%</div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    function showLoginError() {
-      document.getElementById("errDisplay").style.display = "block";
+    .widget-body h4 {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #333333;
+      margin-bottom: 3px;
     }
 
-    function runLogin() {
-      var u = document.getElementById("userInput").value.trim().toLowerCase();
-      var p = document.getElementById("passInput").value;
-      if (u === "thssupply01@ths.set.org" && p === "THSSupply01-2027") {
-        document.getElementById("errDisplay").style.display = "none";
-        document.getElementById("login-screen").style.display = "none";
-        document.getElementById("dashboard-screen").style.display = "block";
-      } else {
-        showLoginError();
-      }
+    .widget-body p {
+      font-size: 11.5px;
+      color: #555555;
+      line-height: 1.4;
     }
 
-    function runLogout() {
-      document.getElementById("dashboard-screen").style.display = "none";
-      document.getElementById("login-screen").style.display = "flex";
-      document.getElementById("userInput").value = "";
-      document.getElementById("passInput").value = "";
-      document.getElementById("errDisplay").style.display = "none";
+    .widget-body a {
+      color: #169bd5;
+      text-decoration: underline;
     }
 
-    document.getElementById("passInput").addEventListener("keydown", function (e) {
-      if (e.key === "Enter") {
-        runLogin();
-      }
-    });
-  </script>
-</body>
-</html>
+    /* Tabs & Filter Bar */
+    .scope-tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+
+    .scope-tab {
+      background: #e8e8e8;
+      border: 1px solid #d4d4d4;
+      border-bottom: none;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #555555;
+      border-radius: 3px 3px 0 0;
+      cursor: pointer;
+    }
+
+    .scope-tab.active {
+      background: #ffffff;
+      color: #222222;
+      border-color: #dcdcdc;
+    }
+
+    .showing-label {
+      font-size: 12px;
+      color: #555555;
+      margin-bottom: 8px;
+    }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 0.8fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .filter-input, .filter-select {
+      background: #ffffff;
+      border: 1px solid #cccccc;
+      border-radius: 2px;
+      padding: 6px 10px;
+      font-size: 12px;
+      color: #444444;
+      width: 100%;
+    }
+
+    /* Bottom Three Columns */
+    .columns-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+
+    .columns-3 .card-header {
+      justify-content: center;
+      font-size: 12.5px;
+      color: #555555;
+    }
+
+    .metric-box {
+      padding: 13px 14px;
+      border-bottom: 1px solid #eeeeee;
+    }
+
+    .metric-box:last-child {
+      border-bottom: none;
+    }
+
+    .metric-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #333333;
+      margin-bottom: 7px;
+    }
+
+    .metric-flex {
+      display: flex;
+      align-items
